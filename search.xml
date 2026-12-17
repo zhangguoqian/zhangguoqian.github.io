@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>欢迎来到我的博客</title>
+    <url>/2026/12/17/hello-world/</url>
+    <content><![CDATA[欢迎来到我的博客！这是第一篇文章。
+本站使用 Hexo 生成，主题是 Butterfly，构建后发布到 GitHub Pages；主题资源全部本地托管，不依赖外部 CDN。
+在这里我会分享技术实践、踩坑记录与生活随笔。如果某篇文章恰好帮到了你，那便是它最大的价值。
+如何写新文章在站点根目录执行：
+npx hexo new &quot;文章标题&quot;
+
+然后在 source/_posts/ 下编辑生成的 Markdown 文件。保存后执行 npx hexo clean &amp;&amp; npx hexo generate 构建，再把 public/ 发布到 gh-pages 分支即可更新站点。
+本地预览npx hexo server
+
+打开浏览器访问 http://localhost:4000 即可预览。
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>Butterfly</tag>
+      </tags>
+  </entry>
+</search>
