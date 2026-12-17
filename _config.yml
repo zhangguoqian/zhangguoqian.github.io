@@ -13,10 +13,8 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-## TODO: 部署前改成你自己的地址：
-##   用户站点（仓库名 username.github.io）: https://username.github.io
-##   项目站点（仓库名 blog 等）:            https://username.github.io/blog
-url: https://username.github.io
+## 用户站点（仓库名 zhangguoqian.github.io）
+url: https://zhangguoqian.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
