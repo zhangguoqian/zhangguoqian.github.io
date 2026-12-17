@@ -106,8 +106,12 @@ search:
   content: true
   format: striptags
 
-# Deployment
-## 本项目通过 GitHub Actions 自动部署到 GitHub Pages，无需配置 hexo-deployer-git
+# Deployment (hexo-deployer-git)
+## GitHub Pages 当前从 gh-pages 分支构建（legacy Pages 模式）
+## 执行 `npx hexo clean && npx hexo generate && npx hexo deploy` 会把 public/ 发布到 gh-pages
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: ''
+  type: git
+  repo: https://github.com/zhangguoqian/zhangguoqian.github.io.git
+  branch: gh-pages
+  message: 'Deploy Hexo site: {{ now("YYYY-MM-DD HH:mm:ss") }}'
