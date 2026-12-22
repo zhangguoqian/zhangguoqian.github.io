@@ -67,7 +67,7 @@ disable_top_img: false
 default_top_img: /img/hero.svg
 
 # The banner image of index page
-index_img: /img/hero.svg
+index_img: /picture/th.jpg
 
 # The banner image of archive page
 archive_img:
