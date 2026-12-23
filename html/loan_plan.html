@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房贷还款计划（等额本息）</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f1ea;
+  --surface:#ffffff;
+  --surface-2:#faf8f2;
+  --ink:#15252c;
+  --ink-2:#3b4d56;
+  --muted:#6a7b83;
+  --line:#e1dbcd;
+  --line-soft:#eee9dd;
+  --brand:#0f4c52;
+  --brand-2:#17646b;
+  --brand-3:#dff0ee;
+  --gold:#b07c28;
+  --gold-soft:#fbf2df;
+  --good:#23714a;
+  --good-soft:#e6f3ea;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(18,40,46,.05), 0 16px 36px -24px rgba(18,40,46,.35);
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 88% -120px, rgba(23,100,107,.12), transparent 62%),
+    radial-gradient(900px 420px at -8% 12%, rgba(176,124,40,.09), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1160px;margin:0 auto;padding:28px 24px 46px}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;
+  padding:32px 36px 28px;color:#fff;
+  background:linear-gradient(135deg,#0b363d 0%,#115159 52%,#1c6d71 100%);
+  box-shadow:0 28px 52px -30px rgba(10,48,55,.75);
+}
+.hero::after{
+  content:"";position:absolute;right:-130px;top:-150px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none;
+}
+.hero::before{
+  content:"";position:absolute;left:36%;bottom:-190px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(126,214,205,.16),rgba(126,214,205,0));pointer-events:none;
+}
+.hero-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.eyebrow{margin:0 0 8px;font-size:11.5px;letter-spacing:.24em;color:rgba(255,255,255,.62);font-weight:500;text-transform:uppercase}
+.hero h1{margin:0;font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.24;letter-spacing:.02em}
+.hero h1 .thin{color:#a5dcd6;font-weight:600}
+.hero-sub{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.8)}
+.hero-sub .dot{margin:0 7px;color:rgba(255,255,255,.4)}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;margin-top:6px;
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.85);white-space:nowrap;
+}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:#8fd6cf;display:inline-block}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.hero-stat{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:12px 18px 13px}
+.hs-label{display:block;font-size:12.5px;color:rgba(255,255,255,.66);letter-spacing:.04em}
+.hs-value{display:block;margin-top:2px;font-size:clamp(19px,2.2vw,25px);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.hs-value small{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.66);margin-left:4px}
+
+/* ===== Tabs ===== */
+.tabbar{
+  position:sticky;top:12px;z-index:40;display:flex;gap:6px;margin:18px 0 20px;padding:6px;
+  background:rgba(250,248,242,.92);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-x:auto;
+}
+.tab{
+  flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:14.5px;font-weight:500;
+  padding:10px 16px;border-radius:11px;cursor:pointer;white-space:nowrap;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.tab:hover{background:#edf3f1;color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.tab.active{background:var(--brand);color:#fff;box-shadow:0 10px 18px -12px rgba(15,76,82,.9)}
+.tab-badge{font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:999px;background:#e8efe9;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tab.active .tab-badge{background:rgba(255,255,255,.18);color:#e6f6f4}
+
+/* ===== Views & cards ===== */
+.view{display:flex;flex-direction:column;gap:18px;animation:view-in .28s ease both}
+.view[hidden]{display:none}
+@keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.card-title{margin:0;font-size:18px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.card-note{margin:0;color:var(--muted);font-size:13px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* key-value */
+.kv{margin:0;display:flex;flex-direction:column}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:9px 2px;border-bottom:1px dashed var(--line-soft)}
+.kv-row:last-child{border-bottom:0}
+.kv-row dt{color:var(--ink-2)}
+.kv-row dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.kv-row.strong-row dd{color:var(--brand);font-size:20px;font-weight:700}
+.kv-row.good-row dd{color:var(--good)}
+.formula{margin:14px 0 0;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;font-size:13.5px;color:var(--ink-2)}
+.formula-note{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* overview compare */
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.compare-table{width:100%;min-width:700px;border-collapse:collapse;font-size:14px}
+.compare-table th,.compare-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.compare-table tbody th{text-align:left;font-weight:500;color:var(--ink-2)}
+.compare-table thead th{padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font-weight:700;text-align:right}
+.compare-table thead th:first-child{text-align:left}
+.compare-table thead th.col-shorten{color:var(--brand)}
+.compare-table thead th.col-reduce{color:var(--gold)}
+.compare-table tbody td.col-shorten{background:#f3faf8}
+.compare-table tbody td.col-reduce{background:#fdf8ec}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table .good{color:var(--good)}
+.compare-table .arrow{color:var(--muted)}
+.tag-inline{margin-left:6px;font-size:11.5px;font-weight:500;color:var(--brand);background:var(--brand-3);padding:1px 6px;border-radius:6px;vertical-align:2px}
+
+.bars{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:18px}
+.bars-group{display:flex;flex-direction:column;gap:9px}
+.bars-title{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.03em}
+.bar-row{display:grid;grid-template-columns:124px minmax(0,1fr) 104px 126px;gap:12px;align-items:center;font-size:13px}
+.bar-name{color:var(--ink-2);white-space:nowrap}
+.bar-track{height:12px;border-radius:999px;background:#edf0e8;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#17646b,#3d9b97)}
+.bar-fill.orig{background:linear-gradient(90deg,#77858b,#a3afb3)}
+.bar-fill.reduce{background:linear-gradient(90deg,#b07c28,#d3a650)}
+.bar-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-extra{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+
+/* notes */
+.notes-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.notes-list li{position:relative;padding-left:16px;color:var(--ink-2);font-size:14px}
+.notes-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+.notes-list b{color:var(--ink);font-weight:700}
+.notes-foot{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+
+/* stat row */
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 18px 14px;box-shadow:var(--shadow)}
+.stat span{display:block;font-size:12.5px;color:var(--muted)}
+.stat b{display:block;font-size:22px;line-height:1.36;font-weight:700;font-variant-numeric:tabular-nums}
+.stat b small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}
+
+/* chart */
+.chart-box{width:100%}
+.balance-chart{display:block;width:100%;height:auto}
+.balance-chart text{font-family:var(--sans)}
+
+/* tables */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;line-height:1.5;cursor:pointer;transition:all .15s ease}
+.chip:hover{border-color:#b9c9c4;background:#f1f7f5}
+.chip:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip-count{font-size:11px;opacity:.62;font-variant-numeric:tabular-nums}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+
+.table-wrap{border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:min(72vh,660px);background:#fff}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:760px}
+.data-table.wide{min-width:1020px}
+.data-table th{position:sticky;top:0;z-index:2;background:#114a51;color:#fff;font-weight:500;font-size:12.5px;padding:10px 12px;text-align:right;white-space:nowrap;letter-spacing:.02em}
+.data-table td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.data-table th.col-date,.data-table td.col-date{text-align:left}
+.data-table th.col-k,.data-table td.col-k{text-align:center}
+.data-table tbody tr:nth-child(even){background:#faf9f4}
+.data-table tbody tr:hover{background:#edf6f3}
+.data-table tbody tr.is-prepay{background:var(--gold-soft)}
+.data-table tbody tr.is-prepay:hover{background:#f7ebd2}
+.data-table tbody tr.is-prepay td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.data-table td.strong{color:var(--ink);font-weight:600}
+.data-table td.zero{color:#b3bdb8}
+.data-table td.prepay-amt{color:#8f6217;font-weight:700}
+.data-table tfoot td{position:sticky;bottom:0;z-index:2;background:#edf2ec;border-top:1px solid var(--line);border-bottom:0;font-weight:700;color:var(--ink);padding:10px 12px}
+.data-table tfoot td.col-date{text-align:left}
+.table-hint{margin:10px 2px 0;font-size:12px;color:var(--muted)}
+
+/* footer */
+.page-footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.page-footer b{color:var(--ink-2);font-weight:600}
+
+@media (max-width:900px){
+  .page{padding:18px 14px 36px}
+  .hero{padding:24px 20px 22px;border-radius:20px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar-row{grid-template-columns:96px minmax(0,1fr) 92px;row-gap:4px}
+  .bar-extra{grid-column:2 / -1;text-align:right}
+  .card{padding:18px 16px}
+  .tabbar{top:6px}
+}
+@media (max-width:520px){
+  .stat-row{grid-template-columns:1fr 1fr}
+  .hs-value{font-size:19px}
+  .tab{padding:9px 12px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== 顶部总览 ===== -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Loan Repayment Plan</p>
+        <h1>房贷还款计划<span class="thin">（等额本息）</span></h1>
+        <p class="hero-sub">金额单位：元<span class="dot">·</span>年利率按 LPR 3.2% 计（2026-10）<span class="dot">·</span>首次还款 2026/10</p>
+      </div>
+      <span class="hero-badge"><i></i>数据源：loan_plan.xlsx</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hs-label">每月月供</span><span class="hs-value">2,829.02<small>元</small></span></div>
+      <div class="hero-stat"><span class="hs-label">总利息</span><span class="hs-value">139,649.07<small>元</small></span></div>
+      <div class="hero-stat"><span class="hs-label">还款期数</span><span class="hs-value">210<small>期</small></span></div>
+      <div class="hero-stat"><span class="hs-label">末次还款</span><span class="hs-value">2044/03</span></div>
+    </div>
+  </header>
+
+  <!-- ===== 视图切换 ===== -->
+  <nav class="tabbar" role="tablist" aria-label="还款计划视图">
+    <button class="tab active" id="tab-overview" role="tab" aria-selected="true" aria-controls="view-overview" data-view="overview" tabindex="0">概览</button>
+    <button class="tab" id="tab-schedule" role="tab" aria-selected="false" aria-controls="view-schedule" data-view="schedule" tabindex="-1">还款明细<span class="tab-badge">210 期</span></button>
+    <button class="tab" id="tab-shorten" role="tab" aria-selected="false" aria-controls="view-shorten" data-view="shorten" tabindex="-1">方案一 · 缩短期限<span class="tab-badge">66 期</span></button>
+    <button class="tab" id="tab-reduce" role="tab" aria-selected="false" aria-controls="view-reduce" data-view="reduce" tabindex="-1">方案二 · 减少月供<span class="tab-badge">78 期</span></button>
+  </nav>
+
+  <main>
+    <!-- ===== 视图：概览 ===== -->
+    <section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">关键参数</h2><span class="card-note">参数与汇总</span></div>
+          <dl class="kv">
+<div class="kv-row"><dt>贷款余额（元）</dt><dd>454,444.44</dd></div>
+<div class="kv-row"><dt>年利率</dt><dd>3.20%</dd></div>
+<div class="kv-row"><dt>月利率</dt><dd>0.2667%</dd></div>
+<div class="kv-row"><dt>首次还款日期</dt><dd>2026/10</dd></div>
+<div class="kv-row"><dt>还款期数（期）</dt><dd>210</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">计算结果</h2><span class="card-note">等额本息</span></div>
+          <dl class="kv">
+<div class="kv-row strong-row"><dt>月供（元）</dt><dd>2,829.02</dd></div>
+<div class="kv-row"><dt>总还款额（元）</dt><dd>594,093.51</dd></div>
+<div class="kv-row"><dt>总利息（元）</dt><dd>139,649.07</dd></div>
+          </dl>
+          <p class="formula">月供 = P × r × (1 + r)<sup>n</sup> ÷ [ (1 + r)<sup>n</sup> − 1 ]</p>
+          <p class="formula-note">P：贷款余额　r：月利率　n：还款期数</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">三种方案对比</h2>
+          <p class="card-note">提前还款方式：每半年（每 6 期）提前还款 30,000 元本金</p>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col">原计划</th>
+                <th scope="col" class="col-shorten">方案一 · 缩短期限</th>
+                <th scope="col" class="col-reduce">方案二 · 减少月供</th>
+              </tr>
+            </thead>
+            <tbody>
+<tr><th scope="row">月供（元）</th><td>2,829.02</td><td class="col-shorten">2,829.02<span class='tag-inline'>不变</span></td><td class="col-reduce">2,829.02 <span class='arrow'>→</span> 172.88</td></tr>
+<tr><th scope="row">实际还款期数（期）</th><td>210</td><td class="col-shorten"><b>66</b></td><td class="col-reduce"><b>78</b></td></tr>
+<tr><th scope="row">较原计划缩短（期）</th><td>—</td><td class="col-shorten"><b class='good'>144</b></td><td class="col-reduce"><b class='good'>132</b></td></tr>
+<tr><th scope="row">末次还款</th><td>2044/03</td><td class="col-shorten">2032/03</td><td class="col-reduce">2033/03</td></tr>
+<tr><th scope="row">总利息（元）</th><td>139,649.07</td><td class="col-shorten"><b>42,279.79</b></td><td class="col-reduce"><b>47,186.15</b></td></tr>
+<tr><th scope="row">节省利息（元）</th><td>—</td><td class="col-shorten"><b class='good'>97,369.28</b></td><td class="col-reduce"><b class='good'>92,462.92</b></td></tr>
+<tr><th scope="row">提前还款总额（元）</th><td>—</td><td class="col-shorten">310,009.13</td><td class="col-reduce">379,215.46</td></tr>
+<tr><th scope="row">总还款额（元）</th><td>594,093.51</td><td class="col-shorten">496,724.23</td><td class="col-reduce">501,630.59</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bars">
+          <div class="bars-group">
+            <span class="bars-title">总利息对比（元）</span>
+            <div class="bar-row">
+              <span class="bar-name">原计划</span>
+              <div class="bar-track"><div class="bar-fill orig" style="width:100%"></div></div>
+              <span class="bar-val">139,649.07</span>
+              <span class="bar-extra">基准</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">方案一 · 缩短期限</span>
+              <div class="bar-track"><div class="bar-fill" style="width:30.28%"></div></div>
+              <span class="bar-val">42,279.79</span>
+              <span class="bar-extra">节省 97,369.28</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">方案二 · 减少月供</span>
+              <div class="bar-track"><div class="bar-fill reduce" style="width:33.79%"></div></div>
+              <span class="bar-val">47,186.15</span>
+              <span class="bar-extra">节省 92,462.92</span>
+            </div>
+          </div>
+          <div class="bars-group">
+            <span class="bars-title">总还款额对比（元）</span>
+            <div class="bar-row">
+              <span class="bar-name">原计划</span>
+              <div class="bar-track"><div class="bar-fill orig" style="width:100%"></div></div>
+              <span class="bar-val">594,093.51</span>
+              <span class="bar-extra">基准</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">方案一 · 缩短期限</span>
+              <div class="bar-track"><div class="bar-fill" style="width:83.61%"></div></div>
+              <span class="bar-val">496,724.23</span>
+              <span class="bar-extra">提前还款 310,009.13</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">方案二 · 减少月供</span>
+              <div class="bar-track"><div class="bar-fill reduce" style="width:84.44%"></div></div>
+              <span class="bar-val">501,630.59</span>
+              <span class="bar-extra">提前还款 379,215.46</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2 class="card-title">计算说明</h2><span class="card-note">Methodology · Source</span></div>
+        <ul class="notes-list">
+          <li><b>Methodology：</b>等额本息还款法，月供 = P×r×(1+r)<sup>n</sup> / [(1+r)<sup>n</sup>−1]，其中 P 为贷款余额、r 为月利率、n 为剩余期数。</li>
+          <li>当月利息 = 期初余额 × 月利率；当月本金 = 月供 − 当月利息；期末余额 = 期初余额 − 当月本金。</li>
+          <li><b>Source：</b>用户提供——贷款余额 454,444.44 元、剩余期数 210 期、年利率 LPR 3.2%（2026-10）。</li>
+          <li>注：LPR 为浮动利率，若后续利率调整，还款计划需按新利率重新测算。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 视图：还款明细 ===== -->
+    <section class="view" id="view-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+      <div class="stat-row">
+        <div class="stat"><span>还款期数</span><b>210<small>期</small></b></div>
+        <div class="stat"><span>首次还款</span><b>2026/10</b></div>
+        <div class="stat"><span>末次还款</span><b>2044/03</b></div>
+        <div class="stat"><span>月供（元）</span><b>2,829.02</b></div>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">贷款余额走势</h2>
+          <span class="card-note">期末余额（元）· 共 210 期 · 2026/10 — 2044/03</span>
+        </div>
+        <div class="chart-box">
+          <svg id="balanceChart" class="balance-chart" viewBox="0 0 1000 280" role="img" aria-label="贷款余额逐期下降走势图：从 454,444.44 元逐期下降至 0"></svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">还款明细（等额本息）</h2>
+          <span class="card-note" id="scheduleCount">共 210 期</span>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="yearChips" role="group" aria-label="按年份筛选"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-date" scope="col">还款日期</th>
+                <th class="col-k" scope="col">期数</th>
+                <th scope="col">期初余额</th>
+                <th scope="col">当月利息</th>
+                <th scope="col">当月本金</th>
+                <th scope="col">月供</th>
+                <th scope="col">期末余额</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+            <tfoot id="scheduleFoot"></tfoot>
+          </table>
+        </div>
+        <p class="table-hint">提示：点击年份可筛选当年各期；合计行随筛选范围自动汇总。金额单位：元。</p>
+      </article>
+    </section>
+
+    <!-- ===== 视图：方案一 缩短期限 ===== -->
+    <section class="view" id="view-shorten" role="tabpanel" aria-labelledby="tab-shorten" hidden>
+      <article class="card">
+        <div class="card-head"><h2 class="card-title">提前还款方案一：缩短还款期限（月供不变）</h2></div>
+        <p class="card-note" style="color:var(--ink-2);font-size:14px">每半年（每 6 期）提前还款 30,000 元本金；月供保持不变，剩余还款期限缩短。金额单位：元。</p>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">关键参数</h2></div>
+          <dl class="kv">
+<div class="kv-row"><dt>贷款余额（元）</dt><dd>454,444.44</dd></div>
+<div class="kv-row"><dt>年利率</dt><dd>3.20%</dd></div>
+<div class="kv-row"><dt>月利率</dt><dd>0.2667%</dd></div>
+<div class="kv-row"><dt>原还款期数（期）</dt><dd>210</dd></div>
+<div class="kv-row"><dt>原月供（元）</dt><dd>2,829.02</dd></div>
+<div class="kv-row"><dt>每半年提前还款额（元）</dt><dd>30,000.00</dd></div>
+<div class="kv-row"><dt>原总利息（元）</dt><dd>139,649.07</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">汇总结果</h2></div>
+          <dl class="kv">
+<div class="kv-row"><dt>实际还款期数（期）</dt><dd>66</dd></div>
+<div class="kv-row"><dt>缩短期数（期）</dt><dd>144</dd></div>
+<div class="kv-row"><dt>新月供（元，月供不变）</dt><dd>2,829.02</dd></div>
+<div class="kv-row"><dt>新总利息（元）</dt><dd>42,279.79</dd></div>
+<div class="kv-row good-row"><dt>节省利息（元）</dt><dd>97,369.28</dd></div>
+<div class="kv-row"><dt>提前还款总额（元）</dt><dd>310,009.13</dd></div>
+<div class="kv-row"><dt>总还款额（元）</dt><dd>496,724.23</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">还款明细</h2>
+          <span class="card-note" id="shortenCount">共 66 期</span>
+        </div>
+        <div class="toolbar">
+          <label class="check"><input type="checkbox" id="shortenOnlyPrepay"> 仅看提前还款期</label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table wide">
+            <thead>
+              <tr>
+                <th class="col-date" scope="col">还款日期</th>
+                <th class="col-k" scope="col">期数</th>
+                <th scope="col">期初余额</th>
+                <th scope="col">当月利息</th>
+                <th scope="col">当月本金</th>
+                <th scope="col">月供</th>
+                <th scope="col">期末余额(当期还款后)</th>
+                <th scope="col">提前还款额</th>
+                <th scope="col">期末余额(提前还款后)</th>
+              </tr>
+            </thead>
+            <tbody id="shortenBody"></tbody>
+            <tfoot id="shortenFoot"></tfoot>
+          </table>
+        </div>
+        <p class="table-hint">提示：每 6 期（第 6、12、18… 期）为提前还款时点，表格以浅金色高亮显示。金额单位：元。</p>
+      </article>
+    </section>
+
+    <!-- ===== 视图：方案二 减少月供 ===== -->
+    <section class="view" id="view-reduce" role="tabpanel" aria-labelledby="tab-reduce" hidden>
+      <article class="card">
+        <div class="card-head"><h2 class="card-title">提前还款方案二：减少每月还款金额（原期限不变）</h2></div>
+        <p class="card-note" style="color:var(--ink-2);font-size:14px">每半年（每 6 期）提前还款 30,000 元本金；保持原定 210 期还款期限，提前还款后重新计算、月供逐块降低。金额单位：元。</p>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">关键参数</h2></div>
+          <dl class="kv">
+<div class="kv-row"><dt>贷款余额（元）</dt><dd>454,444.44</dd></div>
+<div class="kv-row"><dt>年利率</dt><dd>3.20%</dd></div>
+<div class="kv-row"><dt>月利率</dt><dd>0.2667%</dd></div>
+<div class="kv-row"><dt>原还款期数（期）</dt><dd>210</dd></div>
+<div class="kv-row"><dt>原月供（元）</dt><dd>2,829.02</dd></div>
+<div class="kv-row"><dt>每半年提前还款额（元）</dt><dd>30,000.00</dd></div>
+<div class="kv-row"><dt>原总利息（元）</dt><dd>139,649.07</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2 class="card-title">汇总结果</h2></div>
+          <dl class="kv">
+<div class="kv-row"><dt>实际还款期数（期）</dt><dd>78</dd></div>
+<div class="kv-row"><dt>节省期数（期）</dt><dd>132</dd></div>
+<div class="kv-row"><dt>首期月供（元）</dt><dd>2,829.02</dd></div>
+<div class="kv-row"><dt>末期月供（元）</dt><dd>172.88</dd></div>
+<div class="kv-row"><dt>新总利息（元）</dt><dd>47,186.15</dd></div>
+<div class="kv-row good-row"><dt>节省利息（元）</dt><dd>92,462.92</dd></div>
+<div class="kv-row"><dt>提前还款总额（元）</dt><dd>379,215.46</dd></div>
+<div class="kv-row"><dt>总还款额（元）</dt><dd>501,630.59</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">还款明细</h2>
+          <span class="card-note" id="reduceCount">共 78 期</span>
+        </div>
+        <div class="toolbar">
+          <label class="check"><input type="checkbox" id="reduceOnlyPrepay"> 仅看提前还款期</label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table wide">
+            <thead>
+              <tr>
+                <th class="col-date" scope="col">还款日期</th>
+                <th class="col-k" scope="col">期数</th>
+                <th scope="col">期初余额</th>
+                <th scope="col">当月利息</th>
+                <th scope="col">当月本金</th>
+                <th scope="col">月供</th>
+                <th scope="col">期末余额(当期还款后)</th>
+                <th scope="col">提前还款额</th>
+                <th scope="col">期末余额(提前还款后)</th>
+              </tr>
+            </thead>
+            <tbody id="reduceBody"></tbody>
+            <tfoot id="reduceFoot"></tfoot>
+          </table>
+        </div>
+        <p class="table-hint">提示：每 6 期（第 6、12、18… 期）为提前还款时点，表格以浅金色高亮显示。金额单位：元。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span><b>数据来源：</b>loan_plan.xlsx（参数与汇总 / 还款明细 / 提前还款-缩短期限 / 提前还款-减少月供）</span>
+    <span>金额单位：元　·　还款日期 2026/10 起　·　等额本息</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DATA = {"params":{"balance":454444.44,"annualRate":0.032,"monthlyRate":0.0026666666666666666,"periods":210,"monthlyPayment":2829.016729,"totalPayment":594093.513122,"totalInterest":139649.073122,"prepayAmount":30000.0,"firstPayment":"2026/10"},"schedule":[["2026/10",454444.44,1211.85184,1617.164889,2829.016729,452827.275111],["2026/11",452827.275111,1207.5394,1621.477329,2829.016729,451205.797782],["2026/12",451205.797782,1203.215461,1625.801268,2829.016729,449579.996514],["2027/01",449579.996514,1198.879991,1630.136738,2829.016729,447949.859775],["2027/02",447949.859775,1194.532959,1634.48377,2829.016729,446315.376005],["2027/03",446315.376005,1190.174336,1638.842393,2829.016729,444676.533612],["2027/04",444676.533612,1185.80409,1643.21264,2829.016729,443033.320973],["2027/05",443033.320973,1181.422189,1647.59454,2829.016729,441385.726433],["2027/06",441385.726433,1177.028604,1651.988125,2829.016729,439733.738308],["2027/07",439733.738308,1172.623302,1656.393427,2829.016729,438077.344881],["2027/08",438077.344881,1168.206253,1660.810476,2829.016729,436416.534404],["2027/09",436416.534404,1163.777425,1665.239304,2829.016729,434751.2951],["2027/10",434751.2951,1159.336787,1669.679942,2829.016729,433081.615158],["2027/11",433081.615158,1154.884307,1674.132422,2829.016729,431407.482736],["2027/12",431407.482736,1150.419954,1678.596775,2829.016729,429728.885961],["2028/01",429728.885961,1145.943696,1683.073033,2829.016729,428045.812928],["2028/02",428045.812928,1141.455501,1687.561228,2829.016729,426358.2517],["2028/03",426358.2517,1136.955338,1692.061391,2829.016729,424666.190308],["2028/04",424666.190308,1132.443174,1696.573555,2829.016729,422969.616753],["2028/05",422969.616753,1127.918978,1701.097751,2829.016729,421268.519002],["2028/06",421268.519002,1123.382717,1705.634012,2829.016729,419562.88499],["2028/07",419562.88499,1118.83436,1710.182369,2829.016729,417852.702621],["2028/08",417852.702621,1114.273874,1714.742855,2829.016729,416137.959766],["2028/09",416137.959766,1109.701226,1719.315503,2829.016729,414418.644263],["2028/10",414418.644263,1105.116385,1723.900344,2829.016729,412694.743918],["2028/11",412694.743918,1100.519317,1728.497412,2829.016729,410966.246506],["2028/12",410966.246506,1095.909991,1733.106738,2829.016729,409233.139768],["2029/01",409233.139768,1091.288373,1737.728356,2829.016729,407495.411411],["2029/02",407495.411411,1086.65443,1742.362299,2829.016729,405753.049112],["2029/03",405753.049112,1082.008131,1747.008598,2829.016729,404006.040514],["2029/04",404006.040514,1077.349441,1751.667288,2829.016729,402254.373226],["2029/05",402254.373226,1072.678329,1756.338401,2829.016729,400498.034826],["2029/06",400498.034826,1067.99476,1761.02197,2829.016729,398737.012856],["2029/07",398737.012856,1063.298701,1765.718028,2829.016729,396971.294828],["2029/08",396971.294828,1058.59012,1770.42661,2829.016729,395200.868218],["2029/09",395200.868218,1053.868982,1775.147747,2829.016729,393425.720471],["2029/10",393425.720471,1049.135255,1779.881475,2829.016729,391645.838997],["2029/11",391645.838997,1044.388904,1784.627825,2829.016729,389861.211171],["2029/12",389861.211171,1039.629896,1789.386833,2829.016729,388071.824339],["2030/01",388071.824339,1034.858198,1794.158531,2829.016729,386277.665808],["2030/02",386277.665808,1030.073775,1798.942954,2829.016729,384478.722854],["2030/03",384478.722854,1025.276594,1803.740135,2829.016729,382674.982719],["2030/04",382674.982719,1020.466621,1808.550109,2829.016729,380866.432611],["2030/05",380866.432611,1015.64382,1813.372909,2829.016729,379053.059702],["2030/06",379053.059702,1010.808159,1818.20857,2829.016729,377234.851132],["2030/07",377234.851132,1005.959603,1823.057126,2829.016729,375411.794006],["2030/08",375411.794006,1001.098117,1827.918612,2829.016729,373583.875394],["2030/09",373583.875394,996.223668,1832.793061,2829.016729,371751.082333],["2030/10",371751.082333,991.33622,1837.68051,2829.016729,369913.401823],["2030/11",369913.401823,986.435738,1842.580991,2829.016729,368070.820832],["2030/12",368070.820832,981.522189,1847.49454,2829.016729,366223.326292],["2031/01",366223.326292,976.595537,1852.421192,2829.016729,364370.905099],["2031/02",364370.905099,971.655747,1857.360982,2829.016729,362513.544117],["2031/03",362513.544117,966.702784,1862.313945,2829.016729,360651.230172],["2031/04",360651.230172,961.736614,1867.280115,2829.016729,358783.950057],["2031/05",358783.950057,956.7572,1872.259529,2829.016729,356911.690528],["2031/06",356911.690528,951.764508,1877.252221,2829.016729,355034.438307],["2031/07",355034.438307,946.758502,1882.258227,2829.016729,353152.18008],["2031/08",353152.18008,941.739147,1887.277582,2829.016729,351264.902498],["2031/09",351264.902498,936.706407,1892.310322,2829.016729,349372.592175],["2031/10",349372.592175,931.660246,1897.356483,2829.016729,347475.235692],["2031/11",347475.235692,926.600629,1902.416101,2829.016729,345572.819591],["2031/12",345572.819591,921.527519,1907.48921,2829.016729,343665.330381],["2032/01",343665.330381,916.440881,1912.575848,2829.016729,341752.754533],["2032/02",341752.754533,911.340679,1917.67605,2829.016729,339835.078482],["2032/03",339835.078482,906.226876,1922.789853,2829.016729,337912.288629],["2032/04",337912.288629,901.099436,1927.917293,2829.016729,335984.371336],["2032/05",335984.371336,895.958324,1933.058406,2829.016729,334051.312931],["2032/06",334051.312931,890.803501,1938.213228,2829.016729,332113.099703],["2032/07",332113.099703,885.634933,1943.381797,2829.016729,330169.717906],["2032/08",330169.717906,880.452581,1948.564148,2829.016729,328221.153758],["2032/09",328221.153758,875.25641,1953.760319,2829.016729,326267.393439],["2032/10",326267.393439,870.046383,1958.970347,2829.016729,324308.423092],["2032/11",324308.423092,864.822462,1964.194268,2829.016729,322344.228825],["2032/12",322344.228825,859.58461,1969.432119,2829.016729,320374.796706],["2033/01",320374.796706,854.332791,1974.683938,2829.016729,318400.112768],["2033/02",318400.112768,849.066967,1979.949762,2829.016729,316420.163006],["2033/03",316420.163006,843.787101,1985.229628,2829.016729,314434.933378],["2033/04",314434.933378,838.493156,1990.523573,2829.016729,312444.409805],["2033/05",312444.409805,833.185093,1995.831636,2829.016729,310448.578168],["2033/06",310448.578168,827.862875,2001.153854,2829.016729,308447.424314],["2033/07",308447.424314,822.526465,2006.490264,2829.016729,306440.93405],["2033/08",306440.93405,817.175824,2011.840905,2829.016729,304429.093145],["2033/09",304429.093145,811.810915,2017.205814,2829.016729,302411.887331],["2033/10",302411.887331,806.4317,2022.58503,2829.016729,300389.302301],["2033/11",300389.302301,801.038139,2027.97859,2829.016729,298361.323712],["2033/12",298361.323712,795.630197,2033.386533,2829.016729,296327.937179],["2034/01",296327.937179,790.207832,2038.808897,2829.016729,294289.128282],["2034/02",294289.128282,784.771009,2044.24572,2829.016729,292244.882562],["2034/03",292244.882562,779.319687,2049.697042,2829.016729,290195.18552],["2034/04",290195.18552,773.853828,2055.162901,2829.016729,288140.022619],["2034/05",288140.022619,768.373394,2060.643336,2829.016729,286079.379283],["2034/06",286079.379283,762.878345,2066.138384,2829.016729,284013.240899],["2034/07",284013.240899,757.368642,2071.648087,2829.016729,281941.592812],["2034/08",281941.592812,751.844247,2077.172482,2829.016729,279864.42033],["2034/09",279864.42033,746.305121,2082.711608,2829.016729,277781.708722],["2034/10",277781.708722,740.751223,2088.265506,2829.016729,275693.443216],["2034/11",275693.443216,735.182515,2093.834214,2829.016729,273599.609002],["2034/12",273599.609002,729.598957,2099.417772,2829.016729,271500.19123],["2035/01",271500.19123,724.00051,2105.016219,2829.016729,269395.175011],["2035/02",269395.175011,718.387133,2110.629596,2829.016729,267284.545415],["2035/03",267284.545415,712.758788,2116.257941,2829.016729,265168.287474],["2035/04",265168.287474,707.115433,2121.901296,2829.016729,263046.386178],["2035/05",263046.386178,701.45703,2127.559699,2829.016729,260918.826479],["2035/06",260918.826479,695.783537,2133.233192,2829.016729,258785.593287],["2035/07",258785.593287,690.094915,2138.921814,2829.016729,256646.671473],["2035/08",256646.671473,684.391124,2144.625605,2829.016729,254502.045868],["2035/09",254502.045868,678.672122,2150.344607,2829.016729,252351.701261],["2035/10",252351.701261,672.93787,2156.078859,2829.016729,250195.622402],["2035/11",250195.622402,667.188326,2161.828403,2829.016729,248033.793999],["2035/12",248033.793999,661.423451,2167.593278,2829.016729,245866.200721],["2036/01",245866.200721,655.643202,2173.373527,2829.016729,243692.827194],["2036/02",243692.827194,649.847539,2179.16919,2829.016729,241513.658004],["2036/03",241513.658004,644.036421,2184.980308,2829.016729,239328.677696],["2036/04",239328.677696,638.209807,2190.806922,2829.016729,237137.870774],["2036/05",237137.870774,632.367655,2196.649074,2829.016729,234941.2217],["2036/06",234941.2217,626.509925,2202.506805,2829.016729,232738.714895],["2036/07",232738.714895,620.636573,2208.380156,2829.016729,230530.334739],["2036/08",230530.334739,614.747559,2214.26917,2829.016729,228316.065569],["2036/09",228316.065569,608.842842,2220.173888,2829.016729,226095.891682],["2036/10",226095.891682,602.922378,2226.094351,2829.016729,223869.79733],["2036/11",223869.79733,596.986126,2232.030603,2829.016729,221637.766728],["2036/12",221637.766728,591.034045,2237.982685,2829.016729,219399.784043],["2037/01",219399.784043,585.066091,2243.950638,2829.016729,217155.833405],["2037/02",217155.833405,579.082222,2249.934507,2829.016729,214905.898898],["2037/03",214905.898898,573.082397,2255.934332,2829.016729,212649.964566],["2037/04",212649.964566,567.066572,2261.950157,2829.016729,210388.014409],["2037/05",210388.014409,561.034705,2267.982024,2829.016729,208120.032385],["2037/06",208120.032385,554.986753,2274.029976,2829.016729,205846.002409],["2037/07",205846.002409,548.922673,2280.094056,2829.016729,203565.908353],["2037/08",203565.908353,542.842422,2286.174307,2829.016729,201279.734046],["2037/09",201279.734046,536.745957,2292.270772,2829.016729,198987.463274],["2037/10",198987.463274,530.633235,2298.383494,2829.016729,196689.07978],["2037/11",196689.07978,524.504213,2304.512516,2829.016729,194384.567264],["2037/12",194384.567264,518.358846,2310.657883,2829.016729,192073.909381],["2038/01",192073.909381,512.197092,2316.819637,2829.016729,189757.089743],["2038/02",189757.089743,506.018906,2322.997823,2829.016729,187434.09192],["2038/03",187434.09192,499.824245,2329.192484,2829.016729,185104.899436],["2038/04",185104.899436,493.613065,2335.403664,2829.016729,182769.495772],["2038/05",182769.495772,487.385322,2341.631407,2829.016729,180427.864365],["2038/06",180427.864365,481.140972,2347.875758,2829.016729,178079.988607],["2038/07",178079.988607,474.87997,2354.13676,2829.016729,175725.851848],["2038/08",175725.851848,468.602272,2360.414458,2829.016729,173365.43739],["2038/09",173365.43739,462.307833,2366.708896,2829.016729,170998.728494],["2038/10",170998.728494,455.996609,2373.02012,2829.016729,168625.708374],["2038/11",168625.708374,449.668556,2379.348173,2829.016729,166246.360201],["2038/12",166246.360201,443.323627,2385.693102,2829.016729,163860.667099],["2039/01",163860.667099,436.961779,2392.05495,2829.016729,161468.612149],["2039/02",161468.612149,430.582966,2398.433763,2829.016729,159070.178385],["2039/03",159070.178385,424.187142,2404.829587,2829.016729,156665.348799],["2039/04",156665.348799,417.774263,2411.242466,2829.016729,154254.106333],["2039/05",154254.106333,411.344284,2417.672446,2829.016729,151836.433887],["2039/06",151836.433887,404.897157,2424.119572,2829.016729,149412.314315],["2039/07",149412.314315,398.432838,2430.583891,2829.016729,146981.730424],["2039/08",146981.730424,391.951281,2437.065448,2829.016729,144544.664976],["2039/09",144544.664976,385.45244,2443.564289,2829.016729,142101.100687],["2039/10",142101.100687,378.936268,2450.080461,2829.016729,139651.020226],["2039/11",139651.020226,372.402721,2456.614009,2829.016729,137194.406218],["2039/12",137194.406218,365.85175,2463.164979,2829.016729,134731.241238],["2040/01",134731.241238,359.28331,2469.733419,2829.016729,132261.507819],["2040/02",132261.507819,352.697354,2476.319375,2829.016729,129785.188444],["2040/03",129785.188444,346.093836,2482.922893,2829.016729,127302.265551],["2040/04",127302.265551,339.472708,2489.544021,2829.016729,124812.72153],["2040/05",124812.72153,332.833924,2496.182805,2829.016729,122316.538725],["2040/06",122316.538725,326.177437,2502.839293,2829.016729,119813.699432],["2040/07",119813.699432,319.503198,2509.513531,2829.016729,117304.185902],["2040/08",117304.185902,312.811162,2516.205567,2829.016729,114787.980335],["2040/09",114787.980335,306.101281,2522.915448,2829.016729,112265.064887],["2040/10",112265.064887,299.373506,2529.643223,2829.016729,109735.421664],["2040/11",109735.421664,292.627791,2536.388938,2829.016729,107199.032726],["2040/12",107199.032726,285.864087,2543.152642,2829.016729,104655.880084],["2041/01",104655.880084,279.082347,2549.934382,2829.016729,102105.945702],["2041/02",102105.945702,272.282522,2556.734207,2829.016729,99549.211494],["2041/03",99549.211494,265.464564,2563.552165,2829.016729,96985.659329],["2041/04",96985.659329,258.628425,2570.388304,2829.016729,94415.271025],["2041/05",94415.271025,251.774056,2577.242673,2829.016729,91838.028352],["2041/06",91838.028352,244.901409,2584.11532,2829.016729,89253.913032],["2041/07",89253.913032,238.010435,2591.006294,2829.016729,86662.906737],["2041/08",86662.906737,231.101085,2597.915645,2829.016729,84064.991093],["2041/09",84064.991093,224.17331,2604.84342,2829.016729,81460.147673],["2041/10",81460.147673,217.22706,2611.789669,2829.016729,78848.358005],["2041/11",78848.358005,210.262288,2618.754441,2829.016729,76229.603563],["2041/12",76229.603563,203.278943,2625.737786,2829.016729,73603.865777],["2042/01",73603.865777,196.276975,2632.739754,2829.016729,70971.126023],["2042/02",70971.126023,189.256336,2639.760393,2829.016729,68331.36563],["2042/03",68331.36563,182.216975,2646.799754,2829.016729,65684.565876],["2042/04",65684.565876,175.158842,2653.857887,2829.016729,63030.707989],["2042/05",63030.707989,168.081888,2660.934841,2829.016729,60369.773148],["2042/06",60369.773148,160.986062,2668.030667,2829.016729,57701.742481],["2042/07",57701.742481,153.871313,2675.145416,2829.016729,55026.597065],["2042/08",55026.597065,146.737592,2682.279137,2829.016729,52344.317928],["2042/09",52344.317928,139.584848,2689.431881,2829.016729,49654.886046],["2042/10",49654.886046,132.413029,2696.6037,2829.016729,46958.282347],["2042/11",46958.282347,125.222086,2703.794643,2829.016729,44254.487704],["2042/12",44254.487704,118.011967,2711.004762,2829.016729,41543.482942],["2043/01",41543.482942,110.782621,2718.234108,2829.016729,38825.248834],["2043/02",38825.248834,103.533997,2725.482732,2829.016729,36099.766102],["2043/03",36099.766102,96.266043,2732.750686,2829.016729,33367.015415],["2043/04",33367.015415,88.978708,2740.038021,2829.016729,30626.977394],["2043/05",30626.977394,81.67194,2747.344789,2829.016729,27879.632605],["2043/06",27879.632605,74.345687,2754.671042,2829.016729,25124.961562],["2043/07",25124.961562,66.999897,2762.016832,2829.016729,22362.944731],["2043/08",22362.944731,59.634519,2769.38221,2829.016729,19593.562521],["2043/09",19593.562521,52.2495,2776.767229,2829.016729,16816.795292],["2043/10",16816.795292,44.844787,2784.171942,2829.016729,14032.62335],["2043/11",14032.62335,37.420329,2791.5964,2829.016729,11241.02695],["2043/12",11241.02695,29.976072,2799.040657,2829.016729,8441.986293],["2044/01",8441.986293,22.511963,2806.504766,2829.016729,5635.481527],["2044/02",5635.481527,15.027951,2813.988778,2829.016729,2821.492748],["2044/03",2821.492748,7.523981,2821.492748,2829.016729,0.0]],"shorten":[["2026/10",454444.44,1211.85184,1617.164889,2829.016729,452827.275111,0.0,452827.275111],["2026/11",452827.275111,1207.5394,1621.477329,2829.016729,451205.797782,0.0,451205.797782],["2026/12",451205.797782,1203.215461,1625.801268,2829.016729,449579.996514,0.0,449579.996514],["2027/01",449579.996514,1198.879991,1630.136738,2829.016729,447949.859775,0.0,447949.859775],["2027/02",447949.859775,1194.532959,1634.48377,2829.016729,446315.376005,0.0,446315.376005],["2027/03",446315.376005,1190.174336,1638.842393,2829.016729,444676.533612,30000.0,414676.533612],["2027/04",414676.533612,1105.80409,1723.21264,2829.016729,412953.320973,0.0,412953.320973],["2027/05",412953.320973,1101.208856,1727.807873,2829.016729,411225.5131,0.0,411225.5131],["2027/06",411225.5131,1096.601368,1732.415361,2829.016729,409493.097739,0.0,409493.097739],["2027/07",409493.097739,1091.981594,1737.035135,2829.016729,407756.062603,0.0,407756.062603],["2027/08",407756.062603,1087.3495,1741.667229,2829.016729,406014.395375,0.0,406014.395375],["2027/09",406014.395375,1082.705054,1746.311675,2829.016729,404268.0837,30000.0,374268.0837],["2027/10",374268.0837,998.048223,1830.968506,2829.016729,372437.115194,0.0,372437.115194],["2027/11",372437.115194,993.165641,1835.851089,2829.016729,370601.264105,0.0,370601.264105],["2027/12",370601.264105,988.270038,1840.746692,2829.016729,368760.517414,0.0,368760.517414],["2028/01",368760.517414,983.36138,1845.655349,2829.016729,366914.862064,0.0,366914.862064],["2028/02",366914.862064,978.439632,1850.577097,2829.016729,365064.284967,0.0,365064.284967],["2028/03",365064.284967,973.50476,1855.511969,2829.016729,363208.772998,30000.0,333208.772998],["2028/04",333208.772998,888.556728,1940.460001,2829.016729,331268.312997,0.0,331268.312997],["2028/05",331268.312997,883.382168,1945.634561,2829.016729,329322.678436,0.0,329322.678436],["2028/06",329322.678436,878.193809,1950.82292,2829.016729,327371.855516,0.0,327371.855516],["2028/07",327371.855516,872.991615,1956.025114,2829.016729,325415.830401,0.0,325415.830401],["2028/08",325415.830401,867.775548,1961.241181,2829.016729,323454.58922,0.0,323454.58922],["2028/09",323454.58922,862.545571,1966.471158,2829.016729,321488.118062,30000.0,291488.118062],["2028/10",291488.118062,777.301648,2051.715081,2829.016729,289436.402981,0.0,289436.402981],["2028/11",289436.402981,771.830408,2057.186321,2829.016729,287379.21666,0.0,287379.21666],["2028/12",287379.21666,766.344578,2062.672151,2829.016729,285316.544508,0.0,285316.544508],["2029/01",285316.544508,760.844119,2068.17261,2829.016729,283248.371898,0.0,283248.371898],["2029/02",283248.371898,755.328992,2073.687737,2829.016729,281174.68416,0.0,281174.68416],["2029/03",281174.68416,749.799158,2079.217571,2829.016729,279095.466589,30000.0,249095.466589],["2029/04",249095.466589,664.254578,2164.762152,2829.016729,246930.704437,0.0,246930.704437],["2029/05",246930.704437,658.481878,2170.534851,2829.016729,244760.169587,0.0,244760.169587],["2029/06",244760.169587,652.693786,2176.322944,2829.016729,242583.846643,0.0,242583.846643],["2029/07",242583.846643,646.890258,2182.126471,2829.016729,240401.720172,0.0,240401.720172],["2029/08",240401.720172,641.071254,2187.945475,2829.016729,238213.774696,0.0,238213.774696],["2029/09",238213.774696,635.236733,2193.779997,2829.016729,236019.9947,30000.0,206019.9947],["2029/10",206019.9947,549.386653,2279.630077,2829.016729,203740.364623,0.0,203740.364623],["2029/11",203740.364623,543.307639,2285.70909,2829.016729,201454.655533,0.0,201454.655533],["2029/12",201454.655533,537.212415,2291.804314,2829.016729,199162.851219,0.0,199162.851219],["2030/01",199162.851219,531.100937,2297.915793,2829.016729,196864.935426,0.0,196864.935426],["2030/02",196864.935426,524.973161,2304.043568,2829.016729,194560.891858,0.0,194560.891858],["2030/03",194560.891858,518.829045,2310.187684,2829.016729,192250.704174,30000.0,162250.704174],["2030/04",162250.704174,432.668544,2396.348185,2829.016729,159854.355989,0.0,159854.355989],["2030/05",159854.355989,426.278283,2402.738447,2829.016729,157451.617543,0.0,157451.617543],["2030/06",157451.617543,419.87098,2409.145749,2829.016729,155042.471794,0.0,155042.471794],["2030/07",155042.471794,413.446591,2415.570138,2829.016729,152626.901656,0.0,152626.901656],["2030/08",152626.901656,407.005071,2422.011658,2829.016729,150204.889998,0.0,150204.889998],["2030/09",150204.889998,400.546373,2428.470356,2829.016729,147776.419642,30000.0,117776.419642],["2030/10",117776.419642,314.070452,2514.946277,2829.016729,115261.473365,0.0,115261.473365],["2030/11",115261.473365,307.363929,2521.6528,2829.016729,112739.820565,0.0,112739.820565],["2030/12",112739.820565,300.639522,2528.377208,2829.016729,110211.443357,0.0,110211.443357],["2031/01",110211.443357,293.897182,2535.119547,2829.016729,107676.323811,0.0,107676.323811],["2031/02",107676.323811,287.136863,2541.879866,2829.016729,105134.443945,0.0,105134.443945],["2031/03",105134.443945,280.358517,2548.658212,2829.016729,102585.785733,30000.0,72585.785733],["2031/04",72585.785733,193.562095,2635.454634,2829.016729,69950.331099,0.0,69950.331099],["2031/05",69950.331099,186.534216,2642.482513,2829.016729,67307.848586,0.0,67307.848586],["2031/06",67307.848586,179.487596,2649.529133,2829.016729,64658.319453,0.0,64658.319453],["2031/07",64658.319453,172.422185,2656.594544,2829.016729,62001.724909,0.0,62001.724909],["2031/08",62001.724909,165.337933,2663.678796,2829.016729,59338.046113,0.0,59338.046113],["2031/09",59338.046113,158.23479,2670.78194,2829.016729,56667.264174,30000.0,26667.264174],["2031/10",26667.264174,71.112704,2757.904025,2829.016729,23909.360149,0.0,23909.360149],["2031/11",23909.360149,63.758294,2765.258435,2829.016729,21144.101714,0.0,21144.101714],["2031/12",21144.101714,56.384271,2772.632458,2829.016729,18371.469256,0.0,18371.469256],["2032/01",18371.469256,48.990585,2780.026144,2829.016729,15591.443111,0.0,15591.443111],["2032/02",15591.443111,41.577182,2787.439548,2829.016729,12804.003564,0.0,12804.003564],["2032/03",12804.003564,34.14401,2794.87272,2829.016729,10009.130844,10009.130844,0.0]],"reduce":[["2026/10",454444.44,1211.85184,1617.164889,2829.016729,452827.275111,0.0,452827.275111],["2026/11",452827.275111,1207.5394,1621.477329,2829.016729,451205.797782,0.0,451205.797782],["2026/12",451205.797782,1203.215461,1625.801268,2829.016729,449579.996514,0.0,449579.996514],["2027/01",449579.996514,1198.879991,1630.136738,2829.016729,447949.859775,0.0,447949.859775],["2027/02",447949.859775,1194.532959,1634.48377,2829.016729,446315.376005,0.0,446315.376005],["2027/03",446315.376005,1190.174336,1638.842393,2829.016729,444676.533612,30000.0,414676.533612],["2027/04",414676.533612,1105.80409,1532.353677,2638.157767,413144.179935,0.0,413144.179935],["2027/05",413144.179935,1101.717813,1536.439953,2638.157767,411607.739982,0.0,411607.739982],["2027/06",411607.739982,1097.62064,1540.537127,2638.157767,410067.202855,0.0,410067.202855],["2027/07",410067.202855,1093.512541,1544.645226,2638.157767,408522.55763,0.0,408522.55763],["2027/08",408522.55763,1089.393487,1548.76428,2638.157767,406973.79335,0.0,406973.79335],["2027/09",406973.79335,1085.263449,1552.894318,2638.157767,405420.899032,30000.0,375420.899032],["2027/10",375420.899032,1001.122397,1441.819155,2442.941553,373979.079877,0.0,373979.079877],["2027/11",373979.079877,997.277546,1445.664006,2442.941553,372533.415871,0.0,372533.415871],["2027/12",372533.415871,993.422442,1449.51911,2442.941553,371083.896761,0.0,371083.896761],["2028/01",371083.896761,989.557058,1453.384495,2442.941553,369630.512266,0.0,369630.512266],["2028/02",369630.512266,985.681366,1457.260187,2442.941553,368173.25208,0.0,368173.25208],["2028/03",368173.25208,981.795339,1461.146214,2442.941553,366712.105866,30000.0,336712.105866],["2028/04",336712.105866,897.898949,1345.190334,2243.089283,335366.915532,0.0,335366.915532],["2028/05",335366.915532,894.311775,1348.777508,2243.089283,334018.138023,0.0,334018.138023],["2028/06",334018.138023,890.715035,1352.374248,2243.089283,332665.763775,0.0,332665.763775],["2028/07",332665.763775,887.108703,1355.98058,2243.089283,331309.783195,0.0,331309.783195],["2028/08",331309.783195,883.492755,1359.596528,2243.089283,329950.186667,0.0,329950.186667],["2028/09",329950.186667,879.867164,1363.222119,2243.089283,328586.964548,30000.0,298586.964548],["2028/10",298586.964548,796.231905,1242.063257,2038.295162,297344.901291,0.0,297344.901291],["2028/11",297344.901291,792.919737,1245.375426,2038.295162,296099.525866,0.0,296099.525866],["2028/12",296099.525866,789.598736,1248.696427,2038.295162,294850.829439,0.0,294850.829439],["2029/01",294850.829439,786.268879,1252.026284,2038.295162,293598.803155,0.0,293598.803155],["2029/02",293598.803155,782.930142,1255.365021,2038.295162,292343.438134,0.0,292343.438134],["2029/03",292343.438134,779.582502,1258.712661,2038.295162,291084.725474,30000.0,261084.725474],["2029/04",261084.725474,696.225935,1131.996869,1828.222804,259952.728605,0.0,259952.728605],["2029/05",259952.728605,693.207276,1135.015527,1828.222804,258817.713077,0.0,258817.713077],["2029/06",258817.713077,690.180568,1138.042235,1828.222804,257679.670842,0.0,257679.670842],["2029/07",257679.670842,687.145789,1141.077015,1828.222804,256538.593827,0.0,256538.593827],["2029/08",256538.593827,684.102917,1144.119887,1828.222804,255394.47394,0.0,255394.47394],["2029/09",255394.47394,681.051931,1147.170873,1828.222804,254247.303067,30000.0,224247.303067],["2029/10",224247.303067,597.992808,1014.508202,1612.501011,223232.794865,0.0,223232.794865],["2029/11",223232.794865,595.287453,1017.213558,1612.501011,222215.581307,0.0,222215.581307],["2029/12",222215.581307,592.574883,1019.926127,1612.501011,221195.65518,0.0,221195.65518],["2030/01",221195.65518,589.85508,1022.64593,1612.501011,220173.00925,0.0,220173.00925],["2030/02",220173.00925,587.128025,1025.372986,1612.501011,219147.636264,0.0,219147.636264],["2030/03",219147.636264,584.393697,1028.107314,1612.501011,218119.52895,30000.0,188119.52895],["2030/04",188119.52895,501.652077,889.066727,1390.718805,187230.462223,0.0,187230.462223],["2030/05",187230.462223,499.281233,891.437572,1390.718805,186339.024651,0.0,186339.024651],["2030/06",186339.024651,496.904066,893.814739,1390.718805,185445.209912,0.0,185445.209912],["2030/07",185445.209912,494.52056,896.198245,1390.718805,184549.011667,0.0,184549.011667],["2030/08",184549.011667,492.130698,898.588107,1390.718805,183650.423561,0.0,183650.423561],["2030/09",183650.423561,489.734463,900.984342,1390.718805,182749.439219,30000.0,152749.439219],["2030/10",152749.439219,407.331838,755.087693,1162.419531,151994.351525,0.0,151994.351525],["2030/11",151994.351525,405.318271,757.101261,1162.419531,151237.250265,0.0,151237.250265],["2030/12",151237.250265,403.299334,759.120197,1162.419531,150478.130067,0.0,150478.130067],["2031/01",150478.130067,401.275014,761.144518,1162.419531,149716.98555,0.0,149716.98555],["2031/02",149716.98555,399.245295,763.174237,1162.419531,148953.811313,0.0,148953.811313],["2031/03",148953.811313,397.210164,765.209368,1162.419531,148188.601945,30000.0,118188.601945],["2031/04",118188.601945,315.169605,611.92423,927.093835,117576.677715,0.0,117576.677715],["2031/05",117576.677715,313.537807,613.556028,927.093835,116963.121687,0.0,116963.121687],["2031/06",116963.121687,311.901658,615.192177,927.093835,116347.92951,0.0,116347.92951],["2031/07",116347.92951,310.261145,616.83269,927.093835,115731.096821,0.0,115731.096821],["2031/08",115731.096821,308.616258,618.477577,927.093835,115112.619244,0.0,115112.619244],["2031/09",115112.619244,306.966985,620.12685,927.093835,114492.492393,30000.0,84492.492393],["2031/10",84492.492393,225.313313,458.857912,684.171225,84033.634481,0.0,84033.634481],["2031/11",84033.634481,224.089692,460.081533,684.171225,83573.552948,0.0,83573.552948],["2031/12",83573.552948,222.862808,461.308417,684.171225,83112.24453,0.0,83112.24453],["2032/01",83112.24453,221.632652,462.538573,684.171225,82649.705957,0.0,82649.705957],["2032/02",82649.705957,220.399216,463.772009,684.171225,82185.933948,0.0,82185.933948],["2032/03",82185.933948,219.162491,465.008735,684.171225,81720.925213,30000.0,51720.925213],["2032/04",51720.925213,137.922467,295.087422,433.009889,51425.837791,0.0,51425.837791],["2032/05",51425.837791,137.135567,295.874322,433.009889,51129.963469,0.0,51129.963469],["2032/06",51129.963469,136.346569,296.66332,433.009889,50833.300149,0.0,50833.300149],["2032/07",50833.300149,135.555467,297.454422,433.009889,50535.845727,0.0,50535.845727],["2032/08",50535.845727,134.762255,298.247634,433.009889,50237.598093,0.0,50237.598093],["2032/09",50237.598093,133.966928,299.042961,433.009889,49938.555132,30000.0,19938.555132],["2032/10",19938.555132,53.16948,119.714808,172.884288,19818.840324,0.0,19818.840324],["2032/11",19818.840324,52.850241,120.034047,172.884288,19698.806277,0.0,19698.806277],["2032/12",19698.806277,52.53015,120.354138,172.884288,19578.452139,0.0,19578.452139],["2033/01",19578.452139,52.209206,120.675082,172.884288,19457.777057,0.0,19457.777057],["2033/02",19457.777057,51.887405,120.996883,172.884288,19336.780174,0.0,19336.780174],["2033/03",19336.780174,51.564747,121.319541,172.884288,19215.460633,19215.460633,0.0]],"totals":{"schedule":{"interest":139649.073122,"principal":454444.44,"payment":594093.513122},"shorten":{"interest":42279.794968,"principal":144435.309156,"payment":186715.104124,"prepay":310009.130844},"reduce":{"interest":47186.151923,"principal":75228.979367,"payment":122415.13129,"prepay":379215.460633}}};
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function fmt(n) {
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  /* ================= 视图切换（hash 路由） ================= */
+  var VIEW_IDS = ['overview', 'schedule', 'shorten', 'reduce'];
+  var tabs = $$('.tab');
+  var views = {
+    overview: document.getElementById('view-overview'),
+    schedule: document.getElementById('view-schedule'),
+    shorten: document.getElementById('view-shorten'),
+    reduce: document.getElementById('view-reduce')
+  };
+
+  function showView(id, focusTab) {
+    if (VIEW_IDS.indexOf(id) === -1) { id = 'overview'; }
+    tabs.forEach(function (t) {
+      var on = t.dataset.view === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) { t.focus(); }
+    });
+    VIEW_IDS.forEach(function (k) { views[k].hidden = k !== id; });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.dataset.view;
+      if (location.hash.replace('#', '') === id) { showView(id); }
+      else { location.hash = id; }
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+      e.preventDefault();
+      var idx = tabs.indexOf(t);
+      var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      var id = next.dataset.view;
+      if (location.hash.replace('#', '') === id) { showView(id, true); }
+      else { location.hash = id; setTimeout(function () { next.focus(); }, 0); }
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    showView(location.hash.replace('#', ''));
+  });
+
+  /* ================= 还款明细 ================= */
+  var schedRows = DATA.schedule;  // [date, start, interest, principal, payment, end]
+  var yearChipsEl = document.getElementById('yearChips');
+  var scheduleBody = document.getElementById('scheduleBody');
+  var scheduleFoot = document.getElementById('scheduleFoot');
+  var scheduleCount = document.getElementById('scheduleCount');
+  var activeYear = 'all';
+  var years = [];
+  schedRows.forEach(function (r) {
+    var y = r[0].slice(0, 4);
+    if (years.indexOf(y) === -1) { years.push(y); }
+  });
+
+  function addChip(label, value, count) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.year = value;
+    b.innerHTML = label + '<span class="chip-count">' + count + '</span>';
+    b.addEventListener('click', function () { activeYear = value; renderSchedule(); });
+    yearChipsEl.appendChild(b);
+  }
+  addChip('全部', 'all', schedRows.length);
+  years.forEach(function (y) {
+    var cnt = schedRows.filter(function (r) { return r[0].slice(0, 4) === y; }).length;
+    addChip(y, y, cnt);
+  });
+
+  function renderSchedule() {
+    $$('.chip', yearChipsEl).forEach(function (c) {
+      c.classList.toggle('active', c.dataset.year === activeYear);
+    });
+    var html = [];
+    var sumI = 0, sumP = 0, sumPay = 0, lastEnd = 0;
+    schedRows.forEach(function (r, i) {
+      if (activeYear !== 'all' && r[0].slice(0, 4) !== activeYear) { return; }
+      sumI += r[2]; sumP += r[3]; sumPay += r[4]; lastEnd = r[5];
+      html.push('<tr><td class="col-date">' + r[0] + '</td><td class="col-k">' + (i + 1) + '</td><td>' +
+        fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td><td>' + fmt(r[3]) + '</td><td>' + fmt(r[4]) +
+        '</td><td class="strong">' + fmt(r[5]) + '</td></tr>');
+    });
+    scheduleBody.innerHTML = html.join('');
+    scheduleFoot.innerHTML = '<tr><td colspan="2" class="col-date">合计</td><td></td><td>' + fmt(sumI) +
+      '</td><td>' + fmt(sumP) + '</td><td>' + fmt(sumPay) + '</td><td>' + fmt(lastEnd) + '</td></tr>';
+    scheduleCount.textContent = activeYear === 'all'
+      ? ('共 ' + schedRows.length + ' 期')
+      : (activeYear + ' 年 · ' + html.length + ' 期 / 共 ' + schedRows.length + ' 期');
+  }
+
+  /* ================= 提前还款表（通用） ================= */
+  function makePrepayRenderer(rows, bodyEl, footEl, countEl, filterEl) {
+    function render() {
+      var only = filterEl.checked;
+      var html = [];
+      var sumI = 0, sumP = 0, sumPay = 0, sumPre = 0;
+      rows.forEach(function (r, i) {
+        var hasPre = r[6] > 0.004;
+        if (only && !hasPre) { return; }
+        sumI += r[2]; sumP += r[3]; sumPay += r[4]; sumPre += r[6];
+        html.push('<tr' + (hasPre ? ' class="is-prepay"' : '') + '><td class="col-date">' + r[0] +
+          '</td><td class="col-k">' + (i + 1) + '</td><td>' + fmt(r[1]) + '</td><td>' + fmt(r[2]) +
+          '</td><td>' + fmt(r[3]) + '</td><td>' + fmt(r[4]) + '</td><td>' + fmt(r[5]) +
+          '</td><td class="' + (hasPre ? 'prepay-amt' : 'zero') + '">' + fmt(r[6]) +
+          '</td><td class="strong">' + fmt(r[7]) + '</td></tr>');
+      });
+      bodyEl.innerHTML = html.join('');
+      footEl.innerHTML = '<tr><td colspan="2" class="col-date">合计</td><td></td><td>' + fmt(sumI) +
+        '</td><td>' + fmt(sumP) + '</td><td>' + fmt(sumPay) + '</td><td></td><td>' + fmt(sumPre) + '</td><td></td></tr>';
+      countEl.textContent = only
+        ? ('已筛选 ' + html.length + ' 期 / 共 ' + rows.length + ' 期')
+        : ('共 ' + rows.length + ' 期');
+    }
+    filterEl.addEventListener('change', render);
+    return render;
+  }
+
+  var renderShorten = makePrepayRenderer(DATA.shorten, document.getElementById('shortenBody'),
+    document.getElementById('shortenFoot'), document.getElementById('shortenCount'),
+    document.getElementById('shortenOnlyPrepay'));
+  var renderReduce = makePrepayRenderer(DATA.reduce, document.getElementById('reduceBody'),
+    document.getElementById('reduceFoot'), document.getElementById('reduceCount'),
+    document.getElementById('reduceOnlyPrepay'));
+
+  /* ================= 余额走势图（SVG） ================= */
+  function drawBalanceChart() {
+    var svg = document.getElementById('balanceChart');
+    if (!svg) { return; }
+    var W = 1000, H = 280, padL = 66, padR = 26, padT = 26, padB = 44;
+    var vals = DATA.schedule.map(function (r) { return r[5]; });
+    var n = vals.length;
+    var maxV = Math.max.apply(null, vals.concat([DATA.params.balance]));
+    var step = 100000;
+    var top = Math.ceil(maxV / step) * step;
+    if (top <= maxV) { top += step; }
+
+    function X(k) { return padL + (k - 1) / (n - 1) * (W - padL - padR); }
+    function Y(v) { return H - padB - (v / top) * (H - padT - padB); }
+
+    var out = [];
+    out.push('<defs><linearGradient id="balFill" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#17646b" stop-opacity="0.26"/>' +
+      '<stop offset="100%" stop-color="#17646b" stop-opacity="0.02"/></linearGradient></defs>');
+
+    for (var v = 0; v <= top; v += step) {
+      var y = Y(v).toFixed(1);
+      out.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y +
+        '" stroke="#e7e1d3" stroke-width="1"/>');
+      out.push('<text x="' + (padL - 10) + '" y="' + (Y(v) + 4).toFixed(1) +
+        '" text-anchor="end" font-size="12" fill="#7d8b90">' + (v === 0 ? '0' : (v / 10000) + ' 万') + '</text>');
+    }
+
+    var line = '';
+    for (var i = 0; i < n; i++) {
+      line += (i === 0 ? 'M' : 'L') + X(i + 1).toFixed(1) + ',' + Y(vals[i]).toFixed(1) + ' ';
+    }
+    var area = line + 'L' + X(n).toFixed(1) + ',' + (H - padB) + ' L' + X(1).toFixed(1) + ',' + (H - padB) + ' Z';
+    out.push('<path d="' + area + '" fill="url(#balFill)"/>');
+    out.push('<path d="' + line + '" fill="none" stroke="#17646b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+
+    var tickIdx = [0, 52, 104, 156, 209];
+    tickIdx.forEach(function (idx, j) {
+      var x = X(idx + 1);
+      out.push('<line x1="' + x.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + x.toFixed(1) + '" y2="' + (H - padB + 5) +
+        '" stroke="#c9c2b2" stroke-width="1"/>');
+      out.push('<text x="' + x.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' +
+        (j === 0 ? 'start' : (j === tickIdx.length - 1 ? 'end' : 'middle')) +
+        '" font-size="12" fill="#7d8b90">' + DATA.schedule[idx][0] + '</text>');
+    });
+
+    // 起点与终点标记
+    out.push('<circle cx="' + X(1).toFixed(1) + '" cy="' + Y(vals[0]).toFixed(1) + '" r="4" fill="#17646b"/>');
+    out.push('<text x="' + (X(1) + 8).toFixed(1) + '" y="' + (Y(vals[0]) - 8).toFixed(1) +
+      '" font-size="12.5" font-weight="600" fill="#17646b">' + fmt(vals[0]) + '</text>');
+    out.push('<circle cx="' + X(n).toFixed(1) + '" cy="' + Y(vals[n - 1]).toFixed(1) + '" r="4" fill="#b07c28"/>');
+    out.push('<text x="' + (X(n) - 2).toFixed(1) + '" y="' + (Y(vals[n - 1]) - 10).toFixed(1) +
+      '" text-anchor="end" font-size="12.5" font-weight="600" fill="#8f6217">' + fmt(vals[n - 1]) + '</text>');
+
+    svg.innerHTML = out.join('');
+  }
+
+  /* ================= 初始化 ================= */
+  showView(location.hash.replace('#', ''));
+  renderSchedule();
+  renderShorten();
+  renderReduce();
+  drawBalanceChart();
+})();
+</script>
+</body>
+</html>

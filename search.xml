@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>欢迎来到我的博客</title>
+    <url>/2026/12/17/hello-world/</url>
+    <content><![CDATA[欢迎来到我的博客！这是第一篇文章。
+本站使用 Hexo 生成，主题是 Butterfly，构建后发布到 GitHub Pages；主题资源全部本地托管，不依赖外部 CDN。
+在这里我会分享技术实践、踩坑记录与生活随笔。如果某篇文章恰好帮到了你，那便是它最大的价值。
+如何写新文章在站点根目录执行：
+npx hexo new &quot;文章标题&quot;
+
+然后在 source/_posts/ 下编辑生成的 Markdown 文件。保存后执行 npx hexo clean &amp;&amp; npx hexo generate 构建，再把 public/ 发布到 gh-pages 分支即可更新站点。
+本地预览npx hexo server
+
+打开浏览器访问 http://localhost:4000 即可预览。
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>Butterfly</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>贷款计划</title>
+    <url>/2026/12/22/%E8%B4%B7%E6%AC%BE%E8%AE%A1%E5%88%92/</url>
+    <content><![CDATA[记录一下当前的房贷还款计划，包含等额本息月供、逐期还款明细与余额走势，并对比了「缩短期限」和「减少月供」两种提前还款方案。点击下方标签可以切换不同视图。
+
+  
+
+
+
+.loan-plan-embed {
+  margin: 8px 0 20px;
+  border: 1px solid rgba(15, 76, 82, .12);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3f1ea;
+  box-shadow: 0 20px 44px -28px rgba(18, 40, 46, .5);
+}
+
+.loan-plan-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 0;
+  background: #f3f1ea;
+}
+
+[data-theme='dark'] .loan-plan-embed {
+  border-color: rgba(255, 255, 255, .08);
+  box-shadow: 0 20px 44px -28px rgba(0, 0, 0, .7);
+}
+
+
+
+(function () {
+  var frame = document.getElementById('loan-plan-frame');
+  if (!frame) return;
+
+  var lastHeight = 0;
+  var bound = false;
+
+  function fit() {
+    try {
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !doc.documentElement) return;
+      var h = Math.max(
+        doc.documentElement.scrollHeight,
+        doc.body ? doc.body.scrollHeight : 0
+      );
+      if (h > 300 && Math.abs(h - lastHeight) > 1) {
+        lastHeight = h;
+        frame.style.height = (h + 2) + 'px';
+      }
+    } catch (e) {}
+  }
+
+  function observe() {
+    fit();
+    if (bound) return;
+    bound = true;
+    try {
+      var win = frame.contentWindow;
+      var doc = win.document;
+      if (win.ResizeObserver) {
+        new win.ResizeObserver(function () {
+          win.requestAnimationFrame(fit);
+        }).observe(doc.body);
+      }
+      doc.addEventListener('click', function () { setTimeout(fit, 80); });
+      win.addEventListener('hashchange', function () { setTimeout(fit, 80); });
+    } catch (e) {}
+  }
+
+  frame.addEventListener('load', observe);
+  window.addEventListener('resize', fit);
+
+  try {
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+      observe();
+    }
+  } catch (e) {}
+})();
+
+]]></content>
+      <categories>
+        <category>工具</category>
+      </categories>
+      <tags>
+        <tag>房贷</tag>
+        <tag>还款计划</tag>
+        <tag>计算器</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>生活计划</title>
+    <url>/2026/12/21/%E7%94%9F%E6%B4%BB%E8%AE%A1%E5%88%92/</url>
+    <content><![CDATA[年度目标
+健康：规律作息，每周运动 3 次
+学习：读完 12 本书，持续输出笔记
+工作：完成核心项目，沉淀可复用的经验
+
+每日节奏
+
+
+时段
+安排
+
+
+
+早晨
+起床、运动、早餐
+
+
+上午
+专注处理最重要的事
+
+
+下午
+常规工作与沟通
+
+
+晚上
+阅读、复盘、早睡
+
+
+每周复盘
+本周完成了什么
+哪些地方可以做得更好
+下周的重点是什么
+
+阶段记录
+ 建立稳定的作息
+ 形成固定的运动习惯
+ 完成第一轮年度目标复盘
+
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>生活</tag>
+        <tag>计划</tag>
+      </tags>
+  </entry>
+</search>
