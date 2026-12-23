@@ -1,6 +1,6 @@
-# 我的博客
+# Zheaven Blog
 
-基于 [Hexo](https://hexo.io/) 8 + [Butterfly](https://butterfly.js.org/) 5.7.3 主题的个人博客，部署在 GitHub Pages。
+基于 [Hexo](https://hexo.io/) 8 + [Butterfly](https://butterfly.js.org/) 5.7.3 主题的个人博客，采用暖色极简阅读风格，部署在 GitHub Pages。
 
 - 线上地址：<https://zhangguoqian.github.io/>
 - GitHub 仓库：<https://github.com/zhangguoqian/zhangguoqian.github.io>（用户站点仓库，需与 GitHub 用户名同名）
@@ -27,6 +27,9 @@ npx hexo generate        # 生成静态文件到 public/
 | `_config.butterfly.yml` | Butterfly 主题配置（菜单、头像、公告、深色模式、评论等） |
 | `source/_posts/` | 博客文章（Markdown） |
 | `source/about/`、`source/categories/`、`source/tags/` | 关于、分类、标签页面 |
+| `scripts/beautify.js` | Hexo 渲染过滤器：替换顶部导航/页脚/首页与文章头部，生成归档、分类、标签和 404 页的标题区 |
+| `source/css/custom.css` | 暖色极简主题样式（亮色/深色、首页、文章、归档、搜索弹窗、移动端） |
+| `source/js/site.js` | 前端交互：移动端导航、日夜间切换、首页分类筛选、阅读进度条 |
 | `public/`、`node_modules/`、`db.json`、`.deploy_git/` | 构建产物/依赖/部署缓存，已忽略，不提交 |
 
 ## 发布与部署

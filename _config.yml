@@ -3,9 +3,9 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 我的博客
-subtitle: '记录技术与生活'
-description: '一个使用 Hexo + Butterfly 搭建的个人博客'
+title: Zheaven Blog
+subtitle: '记录、思考与分享'
+description: '记录前端开发、技术学习与日常思考的个人博客'
 keywords:
 author: zheaven
 language: zh-CN

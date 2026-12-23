@@ -19,7 +19,7 @@ nav:
 
 menu:
   首页: / || fas fa-home
-  归档: /archives/ || fas fa-archive
+  文章: /archives/ || fas fa-archive
   分类: /categories/ || fas fa-folder-open
   标签: /tags/ || fas fa-tags
   关于: /about/ || fas fa-heart
@@ -150,7 +150,7 @@ index_top_img_height:
 
 # The subtitle on homepage
 subtitle:
-  enable: true
+  enable: false
   # Typewriter Effect
   effect: true
   # Customize typed.js
@@ -205,7 +205,7 @@ toc:
   scroll_percent: true
 
 post_copyright:
-  enable: true
+  enable: false
   decode: false
   author_href:
   license: CC BY-NC-SA 4.0
@@ -233,7 +233,7 @@ post_edit:
 
 # Related Articles
 related_post:
-  enable: true
+  enable: false
   # Number of posts displayed
   limit: 6
   # Choose: created / updated
@@ -243,7 +243,7 @@ related_post:
 # 1: The 'next post' will link to old post
 # 2: The 'next post' will link to new post
 # false: disable pagination
-post_pagination: 1
+post_pagination: false
 
 # Displays outdated notice for a post
 noticeOutdate:
@@ -276,7 +276,7 @@ footer:
 # --------------------------------------
 
 aside:
-  enable: true
+  enable: false
   hide: false
   # Show the button to hide the aside in bottom right button
   button: true
@@ -779,21 +779,21 @@ site_verification:
 
 theme_color:
   enable: true
-  main: "#5b7cfa"
-  paginator: "#9b6dff"
-  button_hover: "#22d3ee"
-  text_selection: "#9b6dff"
-  link_color: "#5b7cfa"
-  meta_color: "#8a93b2"
-  hr_color: "#c7d2fe"
-  code_foreground: "#e0567a"
-  code_background: "rgba(91, 124, 250, .08)"
-  toc_color: "#5b7cfa"
-  blockquote_padding_color: "#5b7cfa"
-  blockquote_background_color: "#5b7cfa"
-  scrollbar_color: "#5b7cfa"
-  meta_theme_color_light: "ffffff"
-  meta_theme_color_dark: "#0d0d0d"
+  main: "#d1502a"
+  paginator: "#d1502a"
+  button_hover: "#b13e1c"
+  text_selection: "#d1502a"
+  link_color: "#d1502a"
+  meta_color: "#6b665d"
+  hr_color: "#e7e2d9"
+  code_foreground: "#d1502a"
+  code_background: "#f0ede7"
+  toc_color: "#d1502a"
+  blockquote_padding_color: "#d1502a"
+  blockquote_background_color: "rgba(209, 80, 42, .08)"
+  scrollbar_color: "#d1502a"
+  meta_theme_color_light: "#faf9f7"
+  meta_theme_color_dark: "#111214"
 
 # The user interface setting of category and tag page
 # Choose: index - same as Homepage UI / default - same as archives UI
